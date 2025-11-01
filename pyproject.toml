@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "promotexter-mcp"
+version = "0.1.1"
+description = "MCP server for Promotexter SMS API - Send SMS and check balance via Model Context Protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "John Alvero", email = "johnalvero@example.com"}
+]
+keywords = ["mcp", "promotexter", "sms", "messaging", "api", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "fastmcp>=2.13.0",
+    "httpx>=0.27.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/johnalvero/promotexter-mcp"
+Documentation = "https://github.com/johnalvero/promotexter-mcp#readme"
+Repository = "https://github.com/johnalvero/promotexter-mcp"
+Issues = "https://github.com/johnalvero/promotexter-mcp/issues"
+
+[project.scripts]
+promotexter-mcp = "promotexter_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["promotexter_mcp"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "test_venv/",
+  "venv/",
+  ".pytest_cache/",
+  "__pycache__/",
+  "*.pyc",
+  ".env",
+  "test_api.py",
+  ".playwright-mcp/"
+]
